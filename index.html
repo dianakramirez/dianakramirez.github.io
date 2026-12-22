@@ -62,8 +62,13 @@ nav{position:sticky;top:12px;z-index:30;display:flex;justify-content:center;padd
 .float{position:absolute;background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:0 14px 34px color-mix(in srgb,var(--rose) 22%,transparent);font-size:13px;color:var(--soft);display:flex;align-items:center;gap:10px;animation:bob 6s ease-in-out infinite}
 .float b{display:block;font-family:"Playfair Display",serif;font-size:24px;color:var(--rose);line-height:1}
 .float .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
-.f1{left:-6%;top:58%}.f2{right:-4%;top:14%;animation-delay:-3s}
+.f1{left:-6%;top:58%}.f2{right:-7%;top:2%;animation-delay:-3s}
 @keyframes bob{50%{transform:translateY(-10px)}}
+.orbit{position:absolute;left:50%;top:54%;width:96%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px dashed color-mix(in srgb,var(--gold) 45%,transparent);border-radius:50%;pointer-events:none}
+.orbit span{position:absolute;left:0;top:0;offset-path:circle(50% at 50% 50%);offset-rotate:0deg;offset-anchor:center;animation:orbita 50s linear infinite;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 13px 6px 11px;border-radius:999px;box-shadow:0 8px 20px color-mix(in srgb,var(--rose) 26%,transparent)}
+.orbit i{width:9px;height:9px;border-radius:50%;flex:none}
+@keyframes orbita{from{offset-distance:0%}to{offset-distance:100%}}
+@media(max-width:720px){.orbit{width:72%}.orbit span{font-size:10px;padding:2px 7px;gap:4px}.orbit i{width:6px;height:6px}}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-30px}
 .stat{border-radius:28px;padding:26px 22px;text-align:center}
@@ -218,7 +223,7 @@ dialog.wide{max-width:900px}
     <div class="tags"><span class="tag">Bogotá, Colombia</span><span class="tag">Comunicación corporativa</span><span class="tag">Marketing digital</span></div>
   </div>
   <div class="arch">
-    <svg viewBox="0 0 470 560" aria-hidden="true">
+    <svg viewBox="0 0 470 560" role="img" aria-label="Ilustración de Diana K">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rose2)"/><stop offset=".6" stop-color="var(--peach)"/><stop offset="1" stop-color="var(--lav)"/></linearGradient>
         <clipPath id="ac"><path d="M75 540V230a160 160 0 0 1 320 0v310z"/></clipPath>
@@ -228,27 +233,62 @@ dialog.wide{max-width:900px}
       </defs>
       <path d="M60 548V226a175 175 0 0 1 350 0v322z" fill="none" stroke="var(--gold)" stroke-width="1.5" opacity=".7"/>
       <path d="M75 540V230a160 160 0 0 1 320 0v310z" fill="url(#sky)"/>
-      <g clip-path="url(#ac)">
-        <circle cx="330" cy="150" r="46" fill="#fff" opacity=".5"/>
-        <path d="M150 300c-6-90 40-150 92-150s100 50 94 140c-4 60 14 110 30 150H118c18-40 36-80 32-140z" fill="#6b4352"/>
-        <path d="M205 330h60v70h-60z" fill="#f3c9b3"/>
-        <ellipse cx="235" cy="270" rx="58" ry="70" fill="#f8d6c4"/>
-        <path d="M176 258c4-60 40-84 66-84 40 0 66 34 64 84-18-34-44-46-70-44-24 2-44 18-60 44z" fill="#6b4352"/>
-        <path d="M216 300q19 14 38 0" stroke="#c96a82" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <ellipse cx="210" cy="280" rx="11" ry="7" fill="#f3a9b8" opacity=".55"/><ellipse cx="262" cy="280" rx="11" ry="7" fill="#f3a9b8" opacity=".55"/>
-        <path d="M205 262q8-6 16 0M250 262q8-6 16 0" stroke="#6b4352" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <path d="M120 560c6-80 50-150 115-150s110 70 115 150z" fill="var(--rose)"/>
-        <path d="M205 410l30 40 30-40" fill="#fff" opacity=".9"/>
-        <circle cx="235" cy="430" r="5" fill="var(--gold)"/>
-      </g>
-      <g transform="translate(70 470)"><use href="#lf" transform="rotate(-150)"/><use href="#lf" transform="rotate(-100) scale(.8)"/><use href="#fl" transform="translate(4 -6) scale(1.5)"/><use href="#fl2" transform="translate(38 30)"/><use href="#fl2" transform="translate(-24 24) scale(.8)"/></g>
+      <g clip-path="url(#ac)" id="avatar">
+<style>#avatar .blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}#avatar .breathe{animation:breathe 5s ease-in-out infinite}#avatar .bub{animation:bub 7s ease-in-out infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}@keyframes breathe{50%{transform:translateY(-3px)}}@keyframes bub{50%{transform:translateY(-9px)}}</style>
+<defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd9e3"/><stop offset=".55" stop-color="#ffe9df"/><stop offset="1" stop-color="#eadff8"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="75" y="70" width="320" height="470" fill="url(#bgr)"/>
+<path d="M60 180c50-40 100-6 92 42s-44 52-28 96-14 80-64 66z" fill="#f6b6c8" opacity=".45"/>
+<path d="M410 250c-48-26-92 4-80 46s46 50 30 96 10 70 50 58z" fill="#d9c8f3" opacity=".6"/>
+<circle cx="233" cy="260" r="128" fill="url(#halo)"/>
+<circle cx="233" cy="260" r="100" fill="none" stroke="#d4a865" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
+<g transform="translate(112 205) scale(1.1)" opacity=".75"><g fill="#ee9db5"><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(288)"/></g><circle r="4.5" fill="#e2b56f"/></g><g transform="translate(358 188) scale(0.9)" opacity=".85"><g fill="#c9b2ee"><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(288)"/></g><circle r="4.5" fill="#e2b56f"/></g><g transform="translate(345 300) scale(0.6)" opacity=".7"><g fill="#ee9db5"><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(288)"/></g><circle r="4.5" fill="#e2b56f"/></g><g transform="translate(118 292) scale(0.65)" opacity=".95"><g fill="#fff"><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(288)"/></g><circle r="4.5" fill="#e2b56f"/></g><g transform="translate(150 128) scale(0.5)" opacity=".95"><g fill="#fff"><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="6.5" ry="11" transform="rotate(288)"/></g><circle r="4.5" fill="#e2b56f"/></g>
+<g class="bub" fill="#ee9db5" opacity=".7"><ellipse cx="135" cy="250" rx="4" ry="8" transform="rotate(35 135 250)"/><ellipse cx="332" cy="135" rx="4" ry="8" transform="rotate(-40 332 135)"/><ellipse cx="352" cy="244" rx="3.5" ry="7" transform="rotate(20 352 244)"/><ellipse cx="103" cy="345" rx="3.5" ry="7" transform="rotate(-25 103 345)"/></g>
+<g class="bub" fill="#d4a865" style="animation-delay:-3s"><path d="M322 205l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M140 165l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>
+<g><g transform="translate(236 540) scale(.94) translate(-236 -540)"><g transform="translate(0 32)"><g class="breathe">
+<!-- cabello posterior -->
+<path d="M232 122c-48 0-70 34-70 82 0 40-6 72-14 104-6 30 4 62 30 70l112-40c12-22 2-42-2-66-6-30 8-54 6-82-3-44-22-68-62-68z" fill="#1c1315"/>
+<!-- cuello -->
+<path d="M212 250h56v44c0 16 8 24 18 30l-44 44-42-48c8-6 12-14 12-26z" fill="#dfa888"/>
+<path d="M212 262q24 26 56 6v14q-28 22-56-2z" fill="#c98d70" opacity=".7"/>
+<!-- blusa y collar -->
+<path d="M196 308c10 26 28 36 44 36s36-14 48-36l26 150H176z" fill="#17131a"/>
+<path d="M214 312q20 40 26 52 12-20 36-52" fill="none" stroke="#d9dde2" stroke-width="1.6"/>
+<rect x="237" y="362" width="7" height="9" rx="2.5" fill="#e8ebee"/>
+<!-- chaqueta -->
+<path d="M202 303C176 312 148 316 138 338C126 366 121 402 117 434C113 466 124 488 150 495C194 508 282 508 326 494C352 486 360 462 355 432C349 400 345 366 334 338C324 316 298 311 286 305l-4 20-26 112h-20l-24-108z" fill="#3c2723"/>
+<path d="M200 303l-18 14 14 46 24-10 18 58-22-100zM286 303l20 16-14 46-24-10-22 60 24-102z" fill="#4d332d" stroke="#2a1a18" stroke-width="2" stroke-linejoin="round"/>
+<path d="M224 352l14 62v88M268 355l-20 59v88" fill="none" stroke="#b9a89e" stroke-width="1.8"/>
+<path d="M148 350q-10 34-8 70M327 346q10 30 12 70" fill="none" stroke="#6a4a41" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<!-- rostro -->
+<ellipse cx="283" cy="221" rx="9" ry="14" fill="#dfa888"/>
+<circle cx="284" cy="238" r="5" fill="none" stroke="#cfd3d8" stroke-width="2"/>
+<path d="M184 196c0-42 20-62 49-62s49 22 49 64c0 30-10 52-24 66-9 9-17 15-27 15s-20-7-30-18c-12-14-17-37-17-65z" fill="#edbb9b"/>
+<ellipse cx="197" cy="229" rx="11" ry="7" fill="#e58f86" opacity=".4"/><ellipse cx="260" cy="229" rx="12" ry="7" fill="#e58f86" opacity=".4"/>
+<path d="M188 188q13-11 31-3M237 185q18-10 33 2" fill="none" stroke="#2b1a17" stroke-width="5" stroke-linecap="round"/>
+<g class="blink">
+<path d="M192 201q12-10 25 0q-12 8-25 0z" fill="#fff"/><circle cx="205" cy="200.5" r="4.8" fill="#4a2a1d"/><circle cx="206.6" cy="199" r="1.5" fill="#fff"/><path d="M190 201q13-12 28-1" fill="none" stroke="#1c1315" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+<g class="blink">
+<path d="M240 200q13-10 26 0q-13 8-26 0z" fill="#fff"/><circle cx="252" cy="199.5" r="4.8" fill="#4a2a1d"/><circle cx="253.6" cy="198" r="1.5" fill="#fff"/><path d="M239 200q13-12 29-2" fill="none" stroke="#1c1315" stroke-width="2.8" stroke-linecap="round"/>
+</g>
+<path d="M226 204q-2 14-7 22 4 5 12 2" fill="none" stroke="#c4866a" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M210 246q9-7 15-2 6-5 16 1-14 3-31 1z" fill="#b84a58"/><path d="M210 246q15 4 31-1-6 13-16 13t-15-12z" fill="#cf6571"/>
+<!-- cabello frontal: raya al medio -->
+<path d="M231 123c-40 2-60 30-60 72 0 34-4 58-12 86-10 34-8 72 20 96 14-20 14-50 12-80-2-34-8-66-3-102 16-12 36-34 43-60z" fill="#1c1315"/>
+<path d="M231 123c38 0 58 28 60 68 1 24-3 46-10 66 2-26 2-44-2-62-20-8-40-30-48-60z" fill="#1c1315"/>
+<path d="M205 143q-20 18-24 52M254 141q22 18 28 48M180 268q-8 40 2 84" fill="none" stroke="#5a4246" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M170 372Q158 434 168 496M302 370Q314 434 304 496" fill="none" stroke="#2a1a18" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</g>
+</g></g>
+</g>
+      <g transform="translate(70 478)"><use href="#lf" transform="rotate(-150)"/><use href="#lf" transform="rotate(-100) scale(.8)"/><use href="#fl" transform="translate(4 -6) scale(1.5)"/><use href="#fl2" transform="translate(38 30)"/><use href="#fl2" transform="translate(-24 24) scale(.8)"/></g>
       <g transform="translate(398 300)"><use href="#lf" transform="rotate(-30)"/><use href="#lf" transform="rotate(20) scale(.8)"/><use href="#fl" transform="scale(1.2)"/><use href="#fl2" transform="translate(-14 34) scale(.9)"/></g>
       <g transform="translate(140 70)"><use href="#lf" transform="rotate(200) scale(.8)"/><use href="#fl2" transform="scale(1.1)"/></g>
       <g fill="var(--gold)"><path d="M420 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M40 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M300 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
     </svg>
     
-    <div class="float f1"><span class="dot" style="background:var(--peach)">✿</span><div><b>10 años</b>en comunicación</div></div>
-    <div class="float f2"><span class="dot" style="background:var(--lav)">✦</span><div><b>Meta y LinkedIn</b>campañas de pauta</div></div>
+    <div class="orbit" role="list" aria-label="Habilidades"><span role="listitem" style="offset-distance:0%;animation-delay:-0s"><i style="background:var(--rose)"></i>Social media</span><span role="listitem" style="offset-distance:10%;animation-delay:-5s"><i style="background:var(--gold)"></i>Copywriting</span><span role="listitem" style="offset-distance:20%;animation-delay:-10s"><i style="background:#a98bdc"></i>Storytelling</span><span role="listitem" style="offset-distance:30%;animation-delay:-15s"><i style="background:#f29b7f"></i>Pauta digital</span><span role="listitem" style="offset-distance:40%;animation-delay:-20s"><i style="background:#7fb894"></i>Marketing</span><span role="listitem" style="offset-distance:50%;animation-delay:-25s"><i style="background:var(--rose)"></i>Comunicación</span><span role="listitem" style="offset-distance:60%;animation-delay:-30s"><i style="background:var(--gold)"></i>Branding</span><span role="listitem" style="offset-distance:70%;animation-delay:-35s"><i style="background:#a98bdc"></i>Google Ads</span><span role="listitem" style="offset-distance:80%;animation-delay:-40s"><i style="background:#f29b7f"></i>Analítica</span><span role="listitem" style="offset-distance:90%;animation-delay:-45s"><i style="background:#7fb894"></i>RR. PP.</span></div>
   </div>
 </div></header>
 
